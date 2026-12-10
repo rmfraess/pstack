@@ -1,6 +1,6 @@
 ---
 name: reflect
-description: Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect.
+description: Use to mine the active transcript for concrete skill edits.
 disable-model-invocation: true
 ---
 
