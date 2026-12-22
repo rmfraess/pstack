@@ -29,13 +29,13 @@ If zero prose survives Step 2, or if you are reviewing a single short file whose
 
 Follow the `poteto-mode` skill's `playbooks/eval.md` (Eval playbook) for blinding and grading hygiene whenever surviving prose remains to justify.
 
-**In Hermes:** state the models and run count, and get approval before the first run. Run each worker as its own process from a clean checkout of its condition, and the judge the same way from an empty folder. `delegate_task` subagents inherit project instructions, which would leak into every condition.
+**In Hermes:** run each worker as its own process from a clean checkout of its condition, and the judge the same way from an empty folder. `delegate_task` subagents inherit project instructions, which would leak into every condition.
 
 ```bash
 hermes chat --safe-mode --provider <provider> -m <model> -t terminal,file --format stream-json --query-file <prompt.txt>
 ```
 
-Safe mode also skips the checkout's own `AGENTS.md`, so put the condition's root instructions in the prompt file, plus the name, description, and path of each skill it includes. Unset inherited `HERMES_*` variables other than `HERMES_HOME` first. The `tool_use` events in the output show which files the worker opened.
+Safe mode also skips the checkout's own `AGENTS.md`, so put the condition's root instructions in the prompt file, plus the name, description, and path of each skill it includes.
 
 1. Pick 1 or 2 representative real tasks from the repository, each with an objective rubric and automated stress or probe tests.
 2. Pre-register the prune rule before running any arm. For example, drop the larger text set unless its median beats the smaller set by at least 2 points with no probe regressions.
